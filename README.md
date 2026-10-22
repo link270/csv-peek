@@ -6,6 +6,7 @@ A small, native Windows CSV reader. Open a file, read the table, and click colum
 
 Run `CsvPeek.exe`. Choose **Open CSV**, press **Ctrl+O**, or drag a file into the window. A CSV path can also be passed on the command line or dropped onto the executable.
 
+- Dark mode is enabled on every launch. Use **Light mode** in the top-right corner to switch themes for the current window.
 - Click a column header to alternate ascending and descending sorting.
 - Numeric-only columns sort numerically; other columns use case-insensitive text order. Blank values come first ascending and last descending. Equal values retain source order.
 - Resize or reorder columns. Select a cell to read and copy its complete value in the bottom panel. Ctrl+C copies selected table cells.

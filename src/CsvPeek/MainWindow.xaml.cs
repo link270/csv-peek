@@ -19,9 +19,32 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        SourceInitialized += (_, _) => ApplyTitleBarTheme();
         CommandBindings.Add(new CommandBinding(ApplicationCommands.Open, (_, _) => ChooseFile()));
         InputBindings.Add(new KeyBinding(ApplicationCommands.Open, Key.O, ModifierKeys.Control));
     }
+
+    private void OnThemeChanged(object sender, RoutedEventArgs e)
+    {
+        var theme = LightModeToggle.IsChecked == true ? "Light" : "Dark";
+        Resources.MergedDictionaries[0] = new ResourceDictionary
+        {
+            Source = new Uri($"/CsvPeek;component/Themes/{theme}.xaml", UriKind.Relative)
+        };
+        ApplyTitleBarTheme();
+    }
+
+    private void ApplyTitleBarTheme()
+    {
+        var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+        if (handle == IntPtr.Zero) return;
+        var dark = LightModeToggle.IsChecked == true ? 0 : 1;
+        // Unsupported Windows versions simply retain their system title-bar color.
+        _ = DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
+    }
+
+    [System.Runtime.InteropServices.DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr handle, int attribute, ref int value, int size);
 
     private void OnOpen(object sender, RoutedEventArgs e) => ChooseFile();
 
